@@ -77,7 +77,7 @@ The free allowances of D1 and Workers are enough for one person. The largest use
 | Sync Failed: Sync server (401): Unauthorized | The token differs from the Worker's `SYNC_TOKEN`. |
 | The Worker answers SYNC_TOKEN is not set for this Worker | Step 5 was skipped, or the deployment went to another Worker. |
 | Sync Failed: The sync server address is not set | The server address is empty. |
-| `workers.dev` cannot be reached | Some networks block `workers.dev`; bind your own domain to the Worker in Cloudflare and enter that domain in the app. |
+| `workers.dev` cannot be reached | Some networks block `workers.dev`. Use a proxy in the app's network settings (sync requests follow the app's proxy), or bind your own domain to the Worker in Cloudflare and enter that domain in the app. |
 | Sync Failed: Sync server: protocol N is not supported | Server and app speak different protocol versions; update both. |
 
 ## Interface
