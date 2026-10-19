@@ -15,7 +15,7 @@ It is independent of upstream's "Upscale downloaded galleries" ([upstream guide]
 ## Where it runs
 
 - **Desktop** (Windows, macOS, Linux): the upscaler programs run on this computer; a GPU with Vulkan support is needed.
-- **Phones and tablets**: the programs cannot run there; another computer with a GPU runs the [upscaling service](#upscaling-service-in-testing-not-released-yet).
+- **Phones and tablets**: the programs cannot run there; another computer with a GPU runs the [upscaling service](#upscaling-service).
 
 ## Desktop: installing the upscaler programs
 
@@ -39,11 +39,11 @@ The reader's own settings (top right; a side drawer on desktop) start with the m
 
 `Benchmark` on the `Image Super Resolution` page times every model and scale on a folder of images or a JM chapter (downloaded once), writes `report.json` and `report.md`, and keeps the upscaled pages for comparison.
 
-## Upscaling service (in testing, not released yet)
+## Upscaling service
 
 Phones, tablets, or computers without a suitable GPU can hand the pages to another computer that has one. The service runs the same versions of the programs and models as the desktop, so a setting gives the same result on every device.
 
-**Server**: the `sr_server/` folder of the repository (for now on the [feature/remote-sr](https://github.com/errorfg/JHenTai/tree/feature/remote-sr/sr_server) branch; its README has the deployment steps).
+**Server**: the [`sr_server/`](https://github.com/errorfg/JHenTai/tree/master/sr_server) folder of the repository; its README has the deployment steps.
 
 - Needs Linux, a GPU driver with Vulkan, [uv](https://docs.astral.sh/uv/) and [Tailscale](https://tailscale.com/).
 - It listens on the machine itself only and is published to your tailnet with `tailscale serve`; the phone joins the same tailnet. The service has no token of its own, so do not expose it to the internet.

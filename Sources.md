@@ -2,13 +2,14 @@ English | [中文](多站点使用)
 
 # Sources
 
-Besides E-Hentai, this fork reads nhentai, wnacg, JM (18comic), Komga servers (see [Komga](Komga)), local folders and PDFs, all with the same reader, downloads, favorites, history and cloud sync.
+Besides E-Hentai, this fork reads nhentai, wnacg, JM (18comic), Tachiyomi/Mihon extensions (see [Tachiyomi extensions](Tachiyomi-Extensions)), Komga servers (see [Komga](Komga)), local folders and PDFs, all with the same reader, downloads, favorites, history and cloud sync.
 
 ## Switching the source
 
 The source picker sits at the top of the navigation drawer (on desktop, the icon at the top of the side bar, tooltip "Switch source"):
 
 - **E-Hentai, nhentai, wnacg, JM** switch the whole app's navigation. nhentai has Home (latest) and Popular (this week); wnacg has Home; JM has Home, `Browse`, rankings by day/week/month/all time and `Weekly picks`.
+- **Tachiyomi** switches the whole app's navigation too, to `Sources`, `Search`, `Updates` and `Extensions`; see [Tachiyomi extensions](Tachiyomi-Extensions).
 - **Komga, PDF** open their own pages on top, without changing the site chosen.
 - Under the picker is the chosen site's account, "Log In" when logged out, and "No account needed" for wnacg.
 - The choice is kept on this device only and is not cloud-synced.
@@ -56,7 +57,7 @@ Without a key, search, details, reading and downloads work as before, and favori
 
 ## wnacg
 
-- The domain is `www.wn07.ru`; it cannot be changed in the UI yet.
+- The domain is `www.wn07.ru` by default and can be changed in `Setting` → `Advanced` → `wnacg Domain` (a pasted link keeps only its domain; empty restores the default). History and favorites from the old domain still open after a change.
 - Link jumping: links on `wnacg.com`, `www.wnacg.com` or the current domain with `aid-<number>` are recognised and rewritten to the current domain.
 - Search, browsing, details, reading, downloads and local favorites (cloud-synced); no rating, archives, torrents or comments.
 
@@ -64,7 +65,7 @@ Without a key, search, details, reading and downloads work as before, and favori
 
 - **Login**: username and password; the session is cloud-synced as "JM account".
 - **Lines**: `Setting` → `Advanced` → `JM Lines`, with an `API line` (album data) and an `Image line` (page images), each `Auto` or a fixed line. `Auto` measures the lines once a day and uses the fastest one here; `Measure lines` measures again now. Line settings stay on the device, since speed depends on the network. When a line fails, the next one is tried.
-- **Chapters**: the download button on the details page opens `Download chapters`: `All`, `Next 10`, `Next 20` (from the current chapter, skipping those already downloaded), or tick chapters one by one; chapters already in the download list cannot be picked. The reader moves to the previous or next chapter, and in scrolling layouts the next chapter follows on; history shows one row per album.
+- **Chapters**: the download button on the details page opens `Download chapters`: `All`, `Next 10`, `Next 20` (from the current chapter, skipping those already downloaded), or tick chapters one by one; chapters already in the download list cannot be picked. The reader moves to the previous or next chapter, and in scrolling layouts the next chapter follows on and scrolling back past the first page puts the previous one before it; history shows one row per album.
 - **Descrambling**: JM stores pages as shuffled strips; they are put back for online reading, and downloads are saved as normal JPEGs.
 - Comments are read-only; list cards show author and category only, tags are on the details page.
 

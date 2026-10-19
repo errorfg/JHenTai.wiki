@@ -8,16 +8,16 @@ Syncs settings, local favorites, browsing history and reading progress between d
 | --- | --- | --- | --- |
 | S3-compatible storage (Cloudflare R2 included) | a bucket and its access keys | no | released |
 | WebDAV (Jianguoyun, for example) | a WebDAV account | no | released |
-| Sync server (database) | a Cloudflare Worker and D1 database you deploy, see [Sync service](Sync-Service) | yes | in testing, not released yet |
+| Sync server (database) | a Cloudflare Worker and D1 database you deploy, see [Sync service](Sync-Service) | yes | released (since 8.0.37) |
 
 **Every device should use the same way.** The three do not share data.
 
 ## Opening the settings
 
-`Setting` → `Advanced` → `WebDAV/S3 Sync Settings` (renamed `Cloud Sync Settings` in the test builds).
+`Setting` → `Advanced` → `Cloud Sync Settings` (named `WebDAV/S3 Sync Settings` before 8.0.37).
 
 - The other options show once `Enable Sync` is on.
-- In `Sync Provider`, choose `S3-Compatible Storage`, `WebDAV`, or, in the test builds, `Sync server (database)`.
+- In `Sync Provider`, choose `S3-Compatible Storage`, `WebDAV` or `Sync server (database)`.
 - Fields save themselves about half a second after you stop typing; there is no save button.
 - Tap `Test Connection` and wait for "Connection Successful" before syncing.
 
@@ -57,12 +57,15 @@ With Cloudflare R2: create a bucket in R2, then an API token with read and write
 | Quick Search, Search History | The merged search history keeps at most 50 entries. |
 | Block Rules | Only rule groups this device does not have yet are imported. |
 | Gallery History | |
-| nhentai Favorites, wnacg Favorites, JM Favorites | Favorites kept on the device. |
-| syncSetting | The sync settings themselves, storage credentials included. |
+| nhentai Favorites, wnacg Favorites, JM Favorites, Tachiyomi Favorites | Favorites kept on the device. |
+| Sync settings | The sync settings themselves, storage credentials included; the provider and switches are not part of it. |
 | Komga server | Server URL, username, password and API key. |
 | nhentai API Key | |
 | Telegraph bot | The eh2telegraph address and token. |
 | JM account | |
+| E-Hentai account | The account and the cookies that belong to it; each device fetches its own igneous. |
+| Tachiyomi extensions and repositories | The added extension repositories and installed extensions; extensions installed from a repository are installed on the other devices too, those installed from a file are not. See [Tachiyomi extensions](Tachiyomi-Extensions). |
+| Tachiyomi source settings | Each extension's settings, which may hold site logins. |
 
 Not synced: the source chosen, the JM lines, the nhentai and wnacg domains.
 
@@ -90,13 +93,14 @@ One sync runs at a time, for at most 15 minutes. A failed automatic sync shows n
 - When the remote file exists but cannot be read, the sync stops without overwriting it.
 - When there is no remote file, the sync counts as the first one and uploads this device's data.
 - Data written by a newer version that this version does not know is kept as it is.
-- In the released version, the provider, `Enable Sync` and `Auto Sync on Startup` travel with "syncSetting" to other devices; in the test builds each device keeps its own.
+- The provider, `Enable Sync` and `Auto Sync on Startup` are each device's own and are not changed by another device's sync settings (before 8.0.37 they travelled with "syncSetting").
+- When sync types are added, 8.0.27 and earlier delete the remote data they do not know; keep syncing devices on 8.0.28 or later.
 
 ## History versions (S3 and WebDAV)
 
 With `Enable History` (in `History Version Settings`), every upload also keeps a dated copy. `Max Versions` is 10 by default and `Auto Cleanup` is on; `View History` restores or deletes a version.
 
-## Sync server (in testing, not released yet)
+## Sync server
 
 - Data is stored item by item in a database; each sync transfers only what other devices wrote since.
 - Deletions (unfavoriting, removing history) reach other devices; for the same item the later change wins.

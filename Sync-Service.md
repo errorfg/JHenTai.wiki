@@ -1,8 +1,8 @@
 English | [中文](同步服务部署)
 
-# Sync service (in testing, not released yet)
+# Sync service
 
-The server behind `Sync server (database)` in cloud sync, deployed on your own Cloudflare account (Workers and a D1 database). The code is in the `sync_server/` folder of the repository, for now on the [feature/record-sync](https://github.com/errorfg/JHenTai/tree/feature/record-sync/sync_server) branch.
+The server behind `Sync server (database)` in cloud sync, deployed on your own Cloudflare account (Workers and a D1 database). The code is in the [`sync_server/`](https://github.com/errorfg/JHenTai/tree/master/sync_server) folder of the repository.
 
 How it differs from S3 and WebDAV:
 

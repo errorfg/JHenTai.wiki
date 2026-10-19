@@ -1,6 +1,6 @@
 English | [中文](关注页进度与书签)
 
-# Watched progress and bookmarks (in testing, not released yet)
+# Watched progress and bookmarks
 
 The E-Hentai watched list (`Watched`) gains many galleries every day. After scrolling back through some of it, picking up where you stopped means remembering a date and jumping to it. This feature records which galleries of the watched list you have scrolled past and shows them by time on a page of their own.
 

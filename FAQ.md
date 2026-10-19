@@ -30,11 +30,11 @@ That is a Flutter problem on iPadOS 26.1 and later ([flutter/flutter#177992](htt
 
 ### Q: Deleted favorites or history entries came back?
 
-S3 and WebDAV sync do not carry deletions: lists are merged as unions, so another device's copy brings deleted entries back. Use the [sync service](Sync-Service) (in testing) if deletions should be synced.
+S3 and WebDAV sync do not carry deletions: lists are merged as unions, so another device's copy brings deleted entries back. Use the [sync service](Sync-Service) if deletions should be synced.
 
 ### Q: I changed the sync provider on one device and the others changed too?
 
-In the released version, the provider and the `Enable Sync` and `Auto Sync on Startup` switches are part of "syncSetting" and are synced to other devices. In the test builds each device keeps its own.
+Before 8.0.37, the provider and the `Enable Sync` and `Auto Sync on Startup` switches are part of "syncSetting" and are synced to other devices. From 8.0.37 each device keeps its own; update all devices.
 
 ### Q: An automatic sync failed but nothing said so?
 
@@ -74,11 +74,19 @@ JM's list interface gives author and category only; showing tags would mean one 
 
 ### Q: Can I upscale while reading on a phone?
 
-The phone cannot run the upscaler programs itself. Another computer with a GPU can run the upscaling service (in testing), see [Upscale while reading](Real-time-Upscaling).
+The phone cannot run the upscaler programs itself. Another computer with a GPU can run the upscaling service, see [Upscale while reading](Real-time-Upscaling).
 
-### Q: How do I lock the screen brightness while reading? (in testing)
+### Q: How do I lock the screen brightness while reading?
 
 On phones and tablets, the reader's top-bar button that used to start auto page turning is now a brightness button: tap it to lock the brightness the screen has, tap again to hand it back to the system. The lock holds until you undo it.
+
+### Q: How do I turn pages automatically on a phone?
+
+From 8.1.0, open the reader's menu and its reader settings: the `Turn pages automatically` switch at the top takes you back to the page, asks for the interval and starts; switch it off in the same place. (In 8.0.37 this entry went away with the top-bar button the brightness lock replaced.) On desktop the top-bar button is still there.
+
+### Q: "Show Rotation Button" is on, but where is the button?
+
+From 8.1.0 it stays hidden until the device is held another way than the screen shows (for example, turned sideways while the system locks portrait) for a moment; then it shows at the bottom left for 5 seconds, and a tap turns to the device's way up. iPad does not let apps turn the screen, so there a tap turns the app's interface and the status bar stays.
 
 ### Q: The PDF library is empty?
 

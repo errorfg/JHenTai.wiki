@@ -36,11 +36,11 @@ With cloud sync's auto sync on, the server address and credentials reach your ot
 - `Download` in a book's menu, `Download series` in a series' menu (queued in volume order). One book downloads at a time.
 - Downloads need the Komga account's FILE_DOWNLOAD permission.
 - Downloaded books are under Downloads on the home page and read without the server; progress made offline is reported once the server can be reached.
-- Offline downloads only support ZIP-based books (CBZ and the like); CBR, PDF and other formats can only be read online.
+- ZIP-based books (CBZ and the like) are downloaded as the whole file; CBR, 7z, PDF and other formats are downloaded page by page and read offline just the same.
 
 ## Reader
 
-- The top menu moves to the previous or next book; in scrolling layouts the next book follows on. Offline, it moves among the downloaded books of the series.
+- The top menu moves to the previous or next book; in scrolling layouts the next book follows on, and scrolling back past the first page puts the previous book before it. Offline, it moves among the downloaded books of the series.
 - The reading direction always follows the reader's own settings, not Komga's series direction.
 - Image formats Flutter cannot decode are converted to PNG by the server. Text-only EPUBs cannot be read.
 
