@@ -6,7 +6,8 @@ English | [中文](从源码构建)
 
 - Flutter 3.44.8 (the version CI uses), Dart SDK 3.12 or later.
 - Android: JDK 17 and the Android SDK.
-- iOS and macOS: Xcode and CocoaPods.
+- iOS: Xcode 27 and CocoaPods. CI builds with the iOS 27.1 SDK, as apps built with an earlier SDK are only shown centered on iPhone Duo; the minimum is iOS 15.0. The embedded JDK is built for devices only, so the complete app does not run on the iOS simulator.
+- macOS: Xcode and CocoaPods.
 - Windows and Linux: the desktop dependencies listed in the Flutter documentation. Running on Linux also needs `webkit2gtk-4.1`.
 
 ## Entry point

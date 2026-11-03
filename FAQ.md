@@ -18,6 +18,18 @@ Yes. The iOS bundle id is the same as upstream's (`top.jtmonster.jhentai`), so i
 
 With `Setting` → `Advanced` → `Check update after launching app` on (the default), the app asks GitHub for this fork's latest release about 3 seconds after starting. Versions are compared first, then build numbers when the versions are equal, so a release that only raises the build number is offered too. After "Dismiss" that release is not offered again. A failed check shows nothing.
 
+### Q: Can iOS 13 or 14 still install it?
+
+No. Since 8.2.0 the minimum is iOS 15.0; older systems stay on 8.1.1.
+
+### Q: Can I go back to an older version after upgrading to 8.2.0?
+
+Not directly. The database has been upgraded and the nhentai and wnacg rows moved to new number ranges, so after installing an old version those downloads no longer find their folders, and cloud sync no longer fully works between old and new versions. If you want the option of going back, back up the app's data before upgrading. See [Cloud sync](Cloud-Sync#upgrading-from-811-or-earlier).
+
+### Q: Where are the bottom buttons, left drawer and layout setting on iPhone Duo?
+
+Since 8.2.0, iPhone Duo runs full screen and always in the phone layout: the navigation is on the glass bar along the right edge (beside the status bar at the top of the inner display held upright), and the menu button or a drag away from the bar pulls out the panel. On the home page the right-edge gesture and the More button no longer open quick search; the search page is unchanged. This applies to iPhone Duo only.
+
 ### Q: Is there an AppImage for Linux?
 
 Not at the moment; only deb packages (x64 and arm64) are released.
@@ -28,9 +40,17 @@ That is a Flutter problem on iPadOS 26.1 and later ([flutter/flutter#177992](htt
 
 # Cloud sync
 
+### Q: Two devices stopped syncing after an upgrade?
+
+Since 8.2.0, on S3 and WebDAV the new version and 8.1.1 or earlier do not receive each other's changes; on the sync server browsing history, Tachiyomi extension repositories and source settings no longer cross over, and old versions cannot read progress saved by the new one. Upgrade every syncing device to 8.2.0 or later. See [Cloud sync](Cloud-Sync#upgrading-from-811-or-earlier).
+
+### Q: Why are Tachiyomi extensions not installed on my other devices?
+
+Since 8.2.0, sync carries extension repositories and source settings only. Each device chooses its own extensions, and sync neither installs nor removes them.
+
 ### Q: Deleted favorites or history entries came back?
 
-S3 and WebDAV sync do not carry deletions: lists are merged as unions, so another device's copy brings deleted entries back. Use the [sync service](Sync-Service) if deletions should be synced.
+Since 8.2.0, all three ways of syncing carry deletions to other devices. In 8.1.1 and earlier, S3 and WebDAV did not, so another device's copy brought deleted entries back; upgrade all the devices.
 
 ### Q: I changed the sync provider on one device and the others changed too?
 

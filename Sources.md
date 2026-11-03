@@ -10,11 +10,13 @@ The source picker sits at the top of the navigation drawer (on desktop, the icon
 
 - **E-Hentai, nhentai, wnacg, JM** switch the whole app's navigation. nhentai has Home (latest) and Popular (this week); wnacg has Home; JM has Home, `Browse`, rankings by day/week/month/all time and `Weekly picks`.
 - **Tachiyomi** switches the whole app's navigation too, to `Sources`, `Search`, `Updates` and `Extensions`; see [Tachiyomi extensions](Tachiyomi-Extensions).
-- **Komga, PDF** open their own pages on top, without changing the site chosen.
+- **Komga, PDF** open their own pages on top, without changing the site chosen. Since 8.2.0, back on the first level does not return to a site (on Android press it twice to leave the app, on iOS swipe right to close), they reopen at the next start, and switching to a site clears that.
 - Under the picker is the chosen site's account, "Log In" when logged out, and "No account needed" for wnacg.
 - The choice is kept on this device only and is not cloud-synced.
 
 Favorites, search, history and downloads are shared by all sites; the favorites page shows the chosen site's favorites.
+
+Since 8.2.0, galleries of the same number on E-Hentai, nhentai and wnacg keep their own history, downloads, reading progress and double pages; existing download folders keep their names. Blocking a gallery from its details page blocks that gallery on that site only; rules written earlier still apply to all sites.
 
 ## Choosing the site of a search
 
@@ -73,6 +75,7 @@ Without a key, search, details, reading and downloads work as before, and favori
 
 - nhentai, wnacg and JM details have an `EH` button that searches the title on E-Hentai, even when another site is chosen.
 - The switch button of the favorites page moves between `EH Favorite`, `nhentai Favorites`, `wnacg Favorites` and `JM Favorites`. `Mix Local Favorites` in the sort dialog merges nhentai, wnacg and JM favorites into the E-Hentai ones by time; it is unavailable when the current E-Hentai list layout gives no favorited time.
+- Pulling down `JM Favorites` checks for new chapters: JM's newest list leads to requests for the updated works only; the first check, or one after a month, asks for every favorite. Those whose newest chapter was not opened yet (never read ones too) come first, those read up to it show faded.
 - Every details page has a `Telegraph` button, see [Send to Telegraph](Send-to-Telegraph).
 
 ## Local folders and PDFs

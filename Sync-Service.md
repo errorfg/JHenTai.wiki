@@ -4,11 +4,9 @@ English | [中文](同步服务部署)
 
 The server behind `Sync server (database)` in cloud sync, deployed on your own Cloudflare account (Workers and a D1 database). The code is in the [`sync_server/`](https://github.com/errorfg/JHenTai/tree/master/sync_server) folder of the repository.
 
-How it differs from S3 and WebDAV:
+Since 8.2.0, S3, WebDAV and the sync server follow the same rules: one record per item, the later change wins, and deletions (unfavoriting, removing history and so on) reach other devices. They differ in where the data is: the sync server keeps it in a D1 database and each sync transfers only what other devices wrote since the last one; S3 and WebDAV keep it in `records/v1/` in the bucket or folder.
 
-- data is stored item by item in D1; each sync transfers only what other devices wrote since the last one;
-- deletions (unfavoriting, removing history and so on) reach other devices;
-- when two devices changed the same item, the later change wins.
+Upgrading from 8.1.1 or earlier does not need the server redeployed, but every device needs upgrading, see [Cloud sync](Cloud-Sync#upgrading-from-811-or-earlier).
 
 ## What you need
 

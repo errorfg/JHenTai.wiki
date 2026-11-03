@@ -7,7 +7,7 @@ Connect your own [Komga](https://komga.org/) server to browse, read and download
 ## Connecting the server
 
 1. Choose `Komga` in the source picker at the top of the navigation drawer; the Komga page opens.
-2. If nothing is set up yet, tap `Configure Komga`; later, use the gear at the top right (`Komga settings`).
+2. If nothing is set up yet, tap `Configure Komga`; later, use `Komga settings` in the `More` menu at the top right.
 3. Fill in:
    - `Server URL`, e.g. `https://komga.example.com`; it must start with http or https. A trailing `/` is removed, a sub-path is kept.
    - `Username` and `Password`, **or** an `API key`. When both are given the API key is used. Komga before 1.20 does not accept API keys.
@@ -18,10 +18,18 @@ With cloud sync's auto sync on, the server address and credentials reach your ot
 ## Browsing
 
 - **Home**: Continue reading, On deck, Recently added series, Recently updated series, Libraries, Downloads.
-- **Libraries**: view by series or all books; filter by read status (Unread, In progress, Read, Newly added); sort by date added, last read, title, volume or relevance; filter by authors, publishers, languages, genres and tags (any value within a category, every category at once). Layouts: cards, list, details.
+- **Libraries**: view by `Series` or `All books` with the switch at the bottom of the list; filter by read status (Unread, In progress, Read, Newly added); sort by date added, last read, title, volume or relevance; filter by authors, publishers, languages, genres and tags (any value within a category, every category at once). Layouts: cards, list, details.
+- **Top bar**: the buttons float over the content. At the top left are the sidebar and back; at the top right `Search`, `Sort and filter` and `More`. Sorting, reading status, display and filters are in `Sort and filter`: choosing the current sort again reverses it, and the button icon turns solid while a filter applies. Series actions and `Komga settings` are in `More`.
 - **Search**: the magnifier at the top right searches series and book titles in all libraries.
 - **Series page**: counts, status and metadata; tap a metadata chip to see other series with the same author, tag and so on.
 - Long-press a book or series (right-click on desktop) for its menu.
+
+## Back and reopening
+
+Since 8.2.0, Komga and PDF are on a par with the sites:
+
+- Back on the first level does not return to a site; on Android, press it twice to leave the app, and on iOS swipe right to close the page.
+- They count as the source used last and reopen over the home page at the next start (after unlocking); switching to a site clears that.
 
 ## Reading progress sync
 

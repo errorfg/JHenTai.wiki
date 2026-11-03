@@ -4,13 +4,30 @@ English | [中文](云同步配置)
 
 Syncs settings, local favorites, browsing history and reading progress between devices. There are three ways:
 
-| Way | What you need | Deletions reach other devices | Status |
-| --- | --- | --- | --- |
-| S3-compatible storage (Cloudflare R2 included) | a bucket and its access keys | no | released |
-| WebDAV (Jianguoyun, for example) | a WebDAV account | no | released |
-| Sync server (database) | a Cloudflare Worker and D1 database you deploy, see [Sync service](Sync-Service) | yes | released (since 8.0.37) |
+| Way | What you need | Where the data is |
+| --- | --- | --- |
+| S3-compatible storage (Cloudflare R2 included) | a bucket and its access keys | `records/v1/` in the bucket |
+| WebDAV (Jianguoyun, for example) | a WebDAV account | `records/v1/` under the remote path |
+| Sync server (database) | a Cloudflare Worker and D1 database you deploy, see [Sync service](Sync-Service) | the D1 database |
 
 **Every device should use the same way.** The three do not share data.
+
+Since 8.2.0 the three follow the same rules: one record per item, the later change wins, and deletions reach other devices. **Every syncing device needs 8.2.0 or later**: on S3 and WebDAV old and new versions do not receive each other's changes, and on the sync server part of the data no longer crosses over, see the next section.
+
+## Upgrading from 8.1.1 or earlier
+
+**S3 and WebDAV:**
+
+1. Before upgrading, sync once on each old device, so that what has not been uploaded gets there.
+2. Upgrade one device at a time. The first device of the new version to sync takes over the old files (`latest.json` and the op packs) once and writes them to `records/v1/`; later devices do not read the old files.
+3. After that, the new version does not receive what old versions write, nor the old versions what the new version writes. Old devices can keep syncing among themselves in the old files, which stay in place and which the new version no longer writes.
+4. When another device joins later, its first sync treats data without a modification time of its own (settings, quick searches, search history, block rules, extension repositories) as additions only: it fills in what the records lack and overwrites nothing. History, reading progress, favorites and source settings are compared by time as usual.
+
+**Sync server:** the server does not need redeploying. Browsing history, Tachiyomi extension repositories and source settings use new record types: the first time a device takes them, it takes over once what 8.1.1 and earlier wrote, except deletions of history; what old versions write later is not merged.
+
+**Reading progress and double pages:** E-Hentai, nhentai and wnacg now keep them per site (`eh:123`, `nh:123`), so old versions cannot read progress saved by the new version. Records old versions saved under the bare number stay, as a fallback when a gallery has no new record.
+
+**No going straight back to an old version:** the database moves to version 26, with the history and download rows of nhentai and wnacg in number ranges of their own (folder names do not change). If you install an old version over it, downloaded nhentai and wnacg galleries no longer find their folders. If you want the option of going back, back up the app's data before upgrading.
 
 ## Opening the settings
 
@@ -55,17 +72,18 @@ With Cloudflare R2: create a bucket in R2, then an API token with read and write
 | --- | --- |
 | Read Progress | Reading progress of every source, Komga included. |
 | Quick Search, Search History | The merged search history keeps at most 50 entries. |
-| Block Rules | Only rule groups this device does not have yet are imported. |
-| Gallery History | |
+| Block Rules | Synced by rule group; a group is changed and removed as a whole. |
+| Gallery History | Galleries of the same number on E-Hentai, nhentai and wnacg are kept apart. |
 | nhentai Favorites, wnacg Favorites, JM Favorites, Tachiyomi Favorites | Favorites kept on the device. |
+| Watched progress | What was read in the watched list, bookmarks and where you left off. |
 | Sync settings | The sync settings themselves, storage credentials included; the provider and switches are not part of it. |
 | Komga server | Server URL, username, password and API key. |
 | nhentai API Key | |
 | Telegraph bot | The eh2telegraph address and token. |
 | JM account | |
 | E-Hentai account | The account and the cookies that belong to it; each device fetches its own igneous. |
-| Tachiyomi extensions and repositories | The added extension repositories and installed extensions; extensions installed from a repository are installed on the other devices too, those installed from a file are not. See [Tachiyomi extensions](Tachiyomi-Extensions). |
-| Tachiyomi source settings | Each extension's settings, which may hold site logins. |
+| Tachiyomi extension repositories | The added extension repositories. Which extensions are installed is each device's own; sync neither installs nor removes them. See [Tachiyomi extensions](Tachiyomi-Extensions). |
+| Tachiyomi source settings (may include logins) | Each extension's settings. Before synced settings first replace different ones on a device, that device keeps a copy; `Restore the settings this device had` on that source's settings page brings it back. |
 
 Not synced: the source chosen, the JM lines, the nhentai and wnacg domains.
 
@@ -77,7 +95,8 @@ With `Auto Sync on Startup` on, sync also runs by itself:
 - when the app comes back to the foreground: a full sync if the last one was more than 30 seconds ago, otherwise reading progress only;
 - after every 5 new history entries;
 - reading progress when the reader closes;
-- when logging in to or out of nhentai or JM.
+- when logging in to or out of nhentai or JM;
+- after the watched list has changes and is left alone for about 30 seconds, watched progress is synced.
 
 By hand:
 
@@ -86,19 +105,28 @@ By hand:
 
 One sync runs at a time, for at most 15 minutes. A failed automatic sync shows no message, only a log entry; use a manual sync to check.
 
-## How data is merged (S3 and WebDAV)
+## How data is merged
 
-- **Deletions are not synced.** Lists are merged as unions, so a favorite or history entry deleted on one device comes back from another device's copy. Use the sync server if deletions should reach other devices.
-- When both devices changed the same entry, the newer change wins.
-- When the remote file exists but cannot be read, the sync stops without overwriting it.
-- When there is no remote file, the sync counts as the first one and uploads this device's data.
-- Data written by a newer version that this version does not know is kept as it is.
+- When both devices changed the same item, the later change wins.
+- **Deletions are synced.** Unfavoriting, removing history, and removing a quick search or a block rule group reach other devices. Up to 8.1.1, S3 and WebDAV did not carry deletions.
+- On S3 and WebDAV only a 404 counts as no file; any other error fails the sync without overwriting the remote data.
+- When there is no remote data, the sync counts as the first one and uploads this device's data.
 - The provider, `Enable Sync` and `Auto Sync on Startup` are each device's own and are not changed by another device's sync settings (before 8.0.37 they travelled with "syncSetting").
-- When sync types are added, 8.0.27 and earlier delete the remote data they do not know; keep syncing devices on 8.0.28 or later.
+
+## Files on S3 and WebDAV
+
+The data is in `records/v1/`. Please do not edit it by hand:
+
+- `manifest.json`: the manifest, which also notes the device that took over the old files;
+- `packs/<device>/`: the record packs of each device; a device writes only its own;
+- `snapshots/`: written once there are more than 200 packs, deletions included; packs are removed only when a snapshot holds them and they were uploaded over 7 days ago;
+- `backups/`: history versions.
 
 ## History versions (S3 and WebDAV)
 
-With `Enable History` (in `History Version Settings`), every upload also keeps a dated copy. `Max Versions` is 10 by default and `Auto Cleanup` is on; `View History` restores or deletes a version.
+With `Enable History` (in `History Version Settings`), a sync keeps a dated copy in `records/v1/backups/` when the settings-type data changed; history, reading progress and watched progress are not in it. `Max Versions` is 10 by default and `Auto Cleanup` is on; `View History` restores or deletes a version, including those saved by 8.1.1 and earlier.
+
+After a restore, the next completed sync treats the restored types as changed on this device just now: what the version holds wins over deletions from other devices, and what it does not hold is deleted.
 
 ## Sync server
 

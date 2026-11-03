@@ -33,5 +33,5 @@ E-Hentai lists have no page numbers: next and previous pages use a gallery id as
 
 ## Notes
 
-- Read galleries and bookmarks are kept on this device only and are not part of cloud sync.
+- Read galleries, bookmarks and where you left off are part of cloud sync (the `Watched progress` item, since 8.2.0; every syncing device needs upgrading): they sync about 30 seconds after the changes stop, and when the progress page is opened.
 - Only the E-Hentai watched list is recorded; other lists are not.

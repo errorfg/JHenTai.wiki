@@ -27,6 +27,7 @@ Under `Installed` you can update or uninstall extensions; the settings button ne
 - **Sources**: every source of the installed extensions, with `Recently used` on top. In a source, switch between `Popular` and `Latest`; `Filter` holds the source's own filters, applied with `Apply`.
 - **Search**: by default `Search all sources`, one request to each source when you submit; or pick a single source, whose results open as its list with its filters.
 - **Updates**: pull to refresh to check the manga in `Tachiyomi Favorites` for new chapters, one chapter-list request per manga to its site. Nothing is requested on its own.
+- **Favorites**: pulling down `Tachiyomi Favorites` checks for new chapters too; those whose newest chapter was not opened yet (never read ones too) come first, those read up to it show faded.
 
 ## Reading, favorites and downloads
 
@@ -56,9 +57,9 @@ Create a backup (`.tachibk`) in Tachiyomi, Mihon or Tachimanga, then choose `Imp
 
 ## Cloud sync
 
-[Cloud sync](Cloud-Sync) has three items for this: `Tachiyomi extensions and repositories` (extensions installed from a repository are installed on the other devices too), `Tachiyomi source settings` (which may hold site logins) and `Tachiyomi Favorites`. History and reading progress travel with the existing items; downloaded files and cookies are not synced.
+[Cloud sync](Cloud-Sync) has three items for this: `Tachiyomi extension repositories` (repositories only; each device chooses its own extensions, and sync neither installs nor removes them), `Tachiyomi source settings (may include logins)` and `Tachiyomi Favorites`. History and reading progress travel with the existing items; downloaded files and cookies are not synced.
 
-**Note**: 8.0.27 and earlier delete the rest of the remote data when they meet a sync item they do not know. Update every syncing device to 8.0.28 or later before turning these three items on.
+**Note**: since 8.2.0 extension repositories and source settings no longer cross over with old versions, so every syncing device needs upgrading, see [Cloud sync](Cloud-Sync#upgrading-from-811-or-earlier). Before synced settings first replace different ones on a device, that device keeps a copy; `Restore the settings this device had` on that source's settings page brings it back.
 
 ## FAQ
 
